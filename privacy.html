@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — AI Builder Publisher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a href="index.html">AI Builder Publisher</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="terms.html">Terms of Service</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Effective date: 16 December 2026</p>
+
+    <div class="notice">
+      <strong>Data controller:</strong> AI Builder Publisher is operated by <strong>Andry Project</strong>, based in Indonesia ("Operator", "we", "us"). Contact for privacy requests: <a href="mailto:andrsimolon8@gmail.com">andrsimolon8@gmail.com</a>.
+    </div>
+
+    <h2>1. Scope and Purpose</h2>
+    <p>AI Builder Publisher is a private content publishing tool that runs on the operator's own Windows computer and connects to TikTok using TikTok's official Login Kit Desktop OAuth and Content Posting API. The authorized operator can publish approved videos only to a TikTok account that has explicitly connected to the application. This policy explains what data the application accesses, how OAuth credentials are used, how data is stored and protected, and how data can be deleted. It does not describe TikTok's own processing; TikTok's Privacy Policy applies to TikTok's services.</p>
+
+    <h2>2. Data Accessed Through TikTok OAuth</h2>
+    <p>When you authorize the application on TikTok, TikTok returns OAuth credentials and account information authorized by the requested scopes:</p>
+    <ul>
+      <li><strong>Scope <code>user.info.basic</code>:</strong> account identifiers such as <code>open_id</code>, <code>union_id</code>, and basic profile information returned by TikTok's official user info endpoint (for example display name and avatar URL if requested).</li>
+      <li><strong>Scope <code>video.publish</code>:</strong> ability to query the authorized creator's posting information through TikTok's official Query Creator Info endpoint (creator username, nickname, avatar URL, available privacy level options, comment/Duet/Stitch capability flags, and maximum video duration); ability to initialize a direct post and upload a video; and ability to check publication status, including the TikTok <code>publish_id</code>, processing status, failure reason, and publicly available post IDs if returned by TikTok.</li>
+      <li><strong>OAuth credentials:</strong> an access token, refresh token, expiration metadata, granted scopes, and the TikTok <code>open_id</code> returned during authorization.</li>
+    </ul>
+    <p>The application does not request or store your TikTok password, does not access your private messages, contacts, or payment information, and does not use unofficial/private endpoints, scraping, or browser automation to collect TikTok data.</p>
+
+    <h2>3. How OAuth Tokens and Callback Data Are Used</h2>
+    <p>The authorization response is received only on the local loopback endpoint <code>http://127.0.0.1:8787/tiktok/oauth/callback</code> (configurable). The application validates the one-time <code>state</code> value, uses a PKCE <code>S256</code> verifier for the Desktop flow, and exchanges the authorization code locally for tokens. The access token is sent only to official TikTok API endpoints over HTTPS to perform account checks, query creator info, initialize/upload an approved video, and verify post status. When the access token is missing or near expiration, the application uses the refresh token with the TikTok OAuth token endpoint to obtain a new access token (and stores the rotated refresh token returned by TikTok). The application may query TikTok's official user info and Creator Info endpoints to display connection and publishing capability status to the operator. Tokens and authorization codes are never printed to logs, returned in user-facing status output, committed to source control, or shared with third parties; the local callback server suppresses request logging.</p>
+
+    <h2>4. Data Stored Locally by the Application</h2>
+    <p>Because AI Builder Publisher runs on the operator's Windows computer, operational data is stored locally:</p>
+    <ul>
+      <li><strong>Windows Credential Manager:</strong> TikTok Client Key, Client Secret, access token, and refresh token are stored under the configured credential targets (for example <code>AIBuilder:publish:tiktok:client-key</code>, <code>AIBuilder:publish:tiktok:client-secret</code>, <code>AIBuilder:publish:tiktok:access-token</code>, and <code>AIBuilder:publish:tiktok:refresh-token</code>).</li>
+      <li><strong>Local account metadata file:</strong> non-secret connection metadata such as <code>open_id</code>, granted scopes, token/refresh expiry timestamps, and connection timestamps are stored in a local application state file (<code>data/tiktok_account_state.json</code>). Pending OAuth <code>state</code> and the temporary PKCE <code>code_verifier</code> are stored in <code>data/tiktok_oauth_state.json</code> and removed after use or expiry; the verifier is never placed in the authorization URL, printed, or logged.</li>
+      <li><strong>Local operational databases and workspace files:</strong> approval records, captions, hashtags, destination platform, video checksum/version, publish job status, TikTok <code>publish_id</code>/post ID/URL if returned, QC reports, and source/video metadata are stored in the operator's local SQLite databases and workspace under <code>D:\AI-BUILDER</code>.</li>
+    </ul>
+
+    <h2>5. Storage, Security, and Sharing</h2>
+    <p>We use reasonable technical and organizational safeguards appropriate for a private local tool: credentials are kept in Windows Credential Manager rather than plaintext configuration files; OAuth state is random, single-use, and short-lived; the Desktop flow uses PKCE and a local loopback callback that suppresses request logging; callback states are validated against CSRF/replay; Telegram approval callbacks and approval decisions are restricted to allowlisted operator identities; network requests use HTTPS to official platform endpoints; and tokens are redacted from status output and logs. No method of storage or transmission is completely secure, and the operator is responsible for securing the Windows account, machine, backups, and local workspace.</p>
+    <p>We do <strong>not</strong> sell personal data, use it for advertising, or share it with third parties except as necessary to provide the requested TikTok publication through TikTok's official APIs (TikTok processes the uploaded video and related posting metadata under its own terms and privacy policy). The legal pages on this site are static HTML/CSS and do not use cookies, analytics, tracking pixels, or third-party scripts.</p>
+
+    <h2>6. Retention</h2>
+    <ul>
+      <li>TikTok access and refresh tokens are retained until you revoke the application's access on TikTok, run the local revoke/disconnect procedure, or the tokens are replaced/revoked by TikTok. Running the local revoke procedure removes locally stored access and refresh tokens and marks the account disconnected.</li>
+      <li>Pending OAuth state and the temporary PKCE verifier are removed after the callback is consumed, on expiry, or when a new authorization request replaces the pending state.</li>
+      <li>Non-secret local account metadata and approval/publish records are retained for local operational traceability until removed by the operator under local retention procedures.</li>
+      <li>Uploaded videos, captions, and publication records transmitted to TikTok are retained by TikTok according to TikTok's own policies and your TikTok account settings.</li>
+    </ul>
+
+    <h2>7. Deletion and Revocation</h2>
+    <p>You can stop the application's access at any time by revoking AI Builder Publisher in TikTok's account settings (for example under Security &amp; Login → Manage app permissions) and/or running the local OAuth revoke command (<code>python tools\configure_tiktok_oauth.py revoke</code>), which removes locally stored tokens. To request deletion of local operational data or ask privacy questions, contact <a href="mailto:andrsimolon8@gmail.com">andrsimolon8@gmail.com</a>. Some local records may be retained if required by law or for legitimate security/audit purposes.</p>
+
+    <h2>8. Children's Privacy</h2>
+    <p>The application is a private operator tool and is not directed to children. It does not knowingly collect personal information from children. TikTok accounts remain subject to TikTok's age requirements.</p>
+
+    <h2>9. International Processing</h2>
+    <p>The Operator is based in Indonesia and the application runs on the operator's Windows device, exchanging data with TikTok's official APIs. TikTok may process data in other countries under its own privacy policy. The operator is responsible for complying with applicable local privacy laws when operating the tool.</p>
+
+    <h2>10. Changes</h2>
+    <p>We may update this Privacy Policy by posting a revised version on this page with a new effective date. Material changes will be reflected here before continued use.</p>
+
+    <h2>11. Contact</h2>
+    <p>For privacy questions, access/deletion requests, or concerns about AI Builder Publisher, contact <a href="mailto:andrsimolon8@gmail.com">andrsimolon8@gmail.com</a>.</p>
+
+    <footer>
+      <p>AI Builder Publisher · Operator: Andry Project, Indonesia · Not affiliated with TikTok.</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

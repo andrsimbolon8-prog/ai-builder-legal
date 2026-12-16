@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — AI Builder Publisher</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <a href="index.html">AI Builder Publisher</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h1>Terms of Service</h1>
+    <p class="muted">Effective date: 16 December 2026</p>
+
+    <div class="notice">
+      <strong>Operator:</strong> These Terms are provided by <strong>Andry Project</strong> ("Operator", "we", "us"), based in Indonesia. Questions about these Terms can be sent to <a href="mailto:andrsimolon8@gmail.com">andrsimolon8@gmail.com</a>.
+    </div>
+
+    <h2>1. About AI Builder Publisher</h2>
+    <p>AI Builder Publisher is a local, private, operator-controlled tool used to manage video processing, human approval, and publishing of approved videos to a TikTok account that has explicitly connected to the application through TikTok's official Login Kit OAuth. It is not a public social network or public consumer TikTok service, is not offered to a wide audience, and is not affiliated with or endorsed by TikTok.</p>
+
+    <h2>2. Acceptance and Eligibility</h2>
+    <p>By configuring, authorizing, or using AI Builder Publisher, you agree to these Terms. You must be legally able to enter into this agreement and must use the application only with TikTok accounts that you own or are authorized to manage. If you use the application on behalf of an organization, you represent that you have authority to bind that organization. The application is not directed to children.</p>
+
+    <h2>3. TikTok OAuth and Account Connection</h2>
+    <p>AI Builder Publisher connects to TikTok only through TikTok's official Login Kit OAuth flow. The operator must register the application with TikTok Developer and configure the exact Redirect URI approved by TikTok. The default local desktop callback endpoint is <code>http://127.0.0.1:8787/tiktok/oauth/callback</code>; the application binds only that loopback endpoint to receive the authorization response and never exposes it as a public server. For the Desktop flow the application generates a fresh PKCE <code>code_verifier</code> and sends the hex-encoded SHA-256 <code>code_challenge</code> using <code>S256</code>, then sends the verifier with the authorization code during token exchange. The application requests the scopes <code>user.info.basic</code> and <code>video.publish</code> (and any additional scope shown on TikTok's authorization screen). You authorize the connection explicitly on TikTok's authorization page; the application does not ask for or store your TikTok password. The OAuth <code>state</code> value is generated randomly, stored only temporarily, validated when the callback is received, and consumed once to protect against CSRF/replay. You may revoke the application's access at any time in TikTok's account settings, and you may remove locally stored tokens with the operator's revoke command.</p>
+
+    <h2>4. Acceptable Use</h2>
+    <p>You agree to:</p>
+    <ul>
+      <li>Use only TikTok accounts and content that you own or are legally authorized to use and publish.</li>
+      <li>Comply with TikTok's Terms of Service, Community Guidelines, Developer Terms, Content Sharing Guidelines, and all applicable laws and platform policies.</li>
+      <li>Publish only content that has been reviewed and explicitly approved by the authorized operator through the local Approval Center and Telegram approval flow.</li>
+      <li>Not use the application to spam, post misleading or unlawful content, infringe intellectual property or privacy rights, circumvent access controls, scrape TikTok, or use unofficial/private endpoints.</li>
+      <li>Not share or expose OAuth credentials, Client Secret, access tokens, or refresh tokens.</li>
+    </ul>
+
+    <h2>5. Content and Rights</h2>
+    <p>The operator is solely responsible for the videos, captions, hashtags, audio, and other materials submitted to AI Builder Publisher and for verifying that necessary rights and permissions exist for editing and publication. The application does not grant any intellectual property rights in content and does not independently guarantee that content is lawful or compliant with TikTok's rules. Publication is not automatic; it requires explicit operator approval and must be initiated through the application's approved publishing flow.</p>
+
+    <h2>6. Private Application and Availability</h2>
+    <p>AI Builder Publisher is intended for use by its operator and authorized collaborators only. Access is not offered as a public consumer service. The application is provided on an "as is" and "as available" basis, without warranties of any kind to the extent permitted by law. Features depend on TikTok's official APIs, which may change, restrict, throttle, or require app review and audit. TikTok's Direct Post audit has intended-use requirements, including that an API client is intended for a wide audience rather than a private/internal upload utility; until TikTok approves any applicable audit, direct posts may be restricted to private viewing such as <code>SELF_ONLY</code> and the connected account may need to be private.</p>
+
+    <h2>7. Suspension and Termination</h2>
+    <p>The operator may stop using or remove the application at any time. You may disconnect TikTok access via TikTok's settings and revoke or delete local tokens and data as described in the Privacy Policy. The application does not publish content automatically after disconnection or revocation.</p>
+
+    <h2>8. Limitation of Liability</h2>
+    <p>To the maximum extent permitted by applicable law, the Operator will not be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of profits, data, or goodwill arising from use of or inability to use AI Builder Publisher or TikTok's services. The Operator is not responsible for TikTok's platform actions, moderation decisions, API outages, or changes to TikTok's terms.</p>
+
+    <h2>9. Third-Party Services</h2>
+    <p>The application integrates with TikTok's official developer APIs. Your use of TikTok is governed by TikTok's own terms and policies. AI Builder Publisher is not affiliated with TikTok.</p>
+
+    <h2>10. Changes</h2>
+    <p>These Terms may be updated by posting a revised version on this page with a new effective date. Continued use after an update means you accept the revised Terms.</p>
+
+    <h2>11. Governing Law</h2>
+    <p>These Terms are governed by the laws applicable in <strong>Indonesia</strong>, without regard to conflict-of-law rules, unless a mandatory law requires otherwise.</p>
+
+    <h2>12. Contact</h2>
+    <p>Questions about these Terms or AI Builder Publisher can be directed to <a href="mailto:andrsimolon8@gmail.com">andrsimolon8@gmail.com</a>.</p>
+
+    <footer>
+      <p>AI Builder Publisher · Operator: Andry Project, Indonesia</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
